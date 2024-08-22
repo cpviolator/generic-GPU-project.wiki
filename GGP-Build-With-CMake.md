@@ -34,7 +34,7 @@ ccmake ../generic-GPU-project
 ```
 NOTE, for this to work, you may first need to run
 ```
-cmake [-DGGP_TARGET_TYPE=<TARGET>] ../ggp
+cmake [-DGGP_TARGET_TYPE=<TARGET>] ../generic-GPU-project
 ```
 and then, launch with `ccmake`.
 This will bring up a text based GUI for all the GGP CMake options. If you take this route, please take note that pressing the `t` key in the GUI will bring up extra CMAKE options. This, at first, can seem a little daunting, but the majority of the options you see here are automatically populated. Options are grouped into two main parts: CMAKE options (revealed by hitting `t`) and GGP options, each prepended accordingly. CMAKE options are more to do with *HOW* to build GGP, and `GGP` options are more to do with *WHAT* parts to build.
@@ -46,7 +46,7 @@ After changing the options to your preferences, press `c` to configure. As this 
 ### cmake
 If using the text GUI is not to your liking, then you can configure GGP directly using `cmake`. For example,
 ``` 
-cmake ../ggp -DGGP_MPI=ON
+cmake ../generic-GPU-project -DGGP_MPI=ON
 cmake .
 ```
 This will configure GGP with the default options, except `GGP_MPI` will be turned `ON`. Make sure you used the correct architecture for your GPUs in first configuring step. Default architecture is `sm_70` but you may want to specify different architectures such as `-DGGP_GPU_ARCH=sm_60` for a Pascal GPU or `-DGGP_GPU_ARCH=sm_80` for A100. The second `cmake .` (and no other arguments) command is often required to ensure that all configuration is completed.  Without this second step, some configuration may not be complete (this is equivalent to `ccmake` requiring multiple configuration passes.
