@@ -1,6 +1,6 @@
 ## Installation
 
-The preferred build is using [CMake](https://cmake.org) and GPP requires C++14 support, which implies a requirement of gcc >= 5.
+The preferred build is using [CMake](https://cmake.org) and GGP requires C++14 support, which implies a requirement of gcc >= 5.
 
 Note that GGP requires a recent enough version of cmake. If your system does not have a recent enough version installed or available as module you can download precompiled binaries or sources from the [CMake Download page](https://cmake.org/download/) and install them in your home directory.
 
