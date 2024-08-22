@@ -30,7 +30,7 @@ There are two methods one can use to build. The first is to use `ccmake`:
 
 ### ccmake
 ```
-ccmake ../ggp
+ccmake ../generic-GPU-project
 ```
 NOTE, for this to work, you may first need to run
 ```
@@ -40,8 +40,6 @@ and then, launch with `ccmake`.
 This will bring up a text based GUI for all the GGP CMake options. If you take this route, please take note that pressing the `t` key in the GUI will bring up extra CMAKE options. This, at first, can seem a little daunting, but the majority of the options you see here are automatically populated. Options are grouped into two main parts: CMAKE options (revealed by hitting `t`) and GGP options, each prepended accordingly. CMAKE options are more to do with *HOW* to build GGP, and `GGP` options are more to do with *WHAT* parts to build.
 
 The CMAKE options `CMAKE_CUDA_HOST_COMPILER`, `CMAKE_CXX_COMPILER` and `CMAKE_C_COMPILER` dictate which host `C++` and `C` and compiler to use. If you want to use a specific compiler, you must set these manually.
-
-The GGP options, such as `GGP_DIRAC_CLOVER` instruct `CMake` to build the wilson clover kernels. If you wish to use them, you must set them `ON`. If you do not wish to use a specific part of GGP, it is strongly recommended that you turn `OFF` that GGP option. That way GGP will not compile unwanted parts of the code.
 
 After changing the options to your preferences, press `c` to configure. As this will force CMake to find further tools / libraries (like locate mpi if you build using mpi). New variables may pop up here and may require you to run multiple times. As soon as the `Press [g] to generate and exit` option is shown at the bottom of the screen you may use it and cmake will generate your configuration. 
 
@@ -60,31 +58,9 @@ make -j N
 ```
 where N is the number of available CPU cores, or alternatively just `make -j`, when oversubscribe the CPU cores.  This latter approach has typically the shortest time to compile.
 
-## Reducing GGP's build time
-
-Due to GGP's extensive use of templates, compiling GGP can take a long time to complete.  For this reason, we have provided a variety of CMake options to constrain the compilation trajectory, which can dramatically reduce compilation time.
-
-First and foremost, only enable the Dirac operators that you intend to use.  By default all Dirac operators are enabled, so need to disable these.  The following is the list of Dirac operators that are present in GGP, these can be disabled using  `cmake` with `-D` or can be set directly with `ccmake`, e.g., -`-DGGP_DIRAC_WILSON=OFF` would disable Wilson fermions.
-* `GGP_DIRAC_WILSON` - Wilson Dirac operators
-* `GGP_DIRAC_CLOVER` - Wilson-clover operators (implies `GGP_DIRAC_WILSON`)
-* `GGP_DIRAC_TWISTED_MASS` - Twisted-mass Dirac operators
-* `GGP_DIRAC_NDEG_TWISTED_MASS` - Non-degenerate twisted-mass operators
-* `GGP_DIRAC_TWISTED_CLOVER` - Twisted-clover Dirac operators (implies `GGP_DIRAC_CLOVER`)
-* `GGP_DIRAC_CLOVER_HASENBUSCH`** - Specialized operator for Hasenbusch preconditioning (implies `GGP_DIRAC_CLOVER` and `GGP_DIRAC_TWISTED_CLOVER`)
-* `GGP_DIRAC_STAGGERED` - Naive staggered and improved (HISQ) staggered operators
-* `GGP_DIRAC_DOMAIN_WALL` - Shamir Domain-wall (4-d and 5-d preconditioned) and Möbius operators 
-
-To simplify this process, we have also added the flag `-DGGP_DIRAC_DEFAULT_OFF` for use on the command line, which by default disables all Dirac operators. This can then be selectively overridden by enabling specific operators. For example, for a build that only supports staggered fermions, one can use
-
-```
-cmake -DGGP_DIRAC_DEFAULT_OFF=ON -DGGP_DIRAC_STAGGERED=ON
-```
-
 The following are advanced options that can be specified directly to `cmake` with `-D` or can be set using `ccmake` under advanced options: 
 * `GGP_PRECISION=n` - where `n` is 4-bit number that specifies which precisions we will enable (8 - double, 4 - single, 2 - half, 1 - quarter).  Default value is 14, which corresponds to double/single/half enabled and quarter disabled.
-* `GGP_RECONSTRUCT=n` - where `n` is 3-bit number that specifies which reconstructs we will enable (4 - reconstruct-no, 2 - reconstruct-12/13, 1 - reconstruct-8/9).  Default value is 7 which enables all reconstruct types.
 * `GGP_FAST_COMPILE_REDUCE=ON`** - where this option only compiles reduction kernels with block-size = 32, dramatically accelerating of the reduction kernels (reduce_ggp.cu, multi_reduce_ggp.cu, etc.)  Additionally, the multi-blas kernels will not employ the warp-shfl optimization.  This will affect performance, so should be used for fast debugging or development builds, hence the default value is `OFF`.
-* `GGP_FAST_COMPILE_DSLASH=ON`** - disables some dslash specialization optimization at the cost of performance.  The performance penalty is up to 20% (depending on the action), however the compilation overhead will approximately halve.
 * `GGP_MAX_MULTI_BLAS_N=1` - disables some kernel fusion optimization for BLAS routines
 
 ** - signifies this option is post GGP 1.0
@@ -116,18 +92,6 @@ For using mold you can just use
 ```sh
 mold -run ninja
 ```
-
-## Specifying a separate Eigen installation (if absolutely necessary)
-
-By default, GGP will automatically download Eigen (version 3.3.9 at time of writing) as part of the build process. As part of this, the CMake configuration scripts bake in a checksum to verify the download. While neither of these are issues the majority of the time, we do provide a way via `cmake` to specify a local copy of Eigen which bypasses the download (for example, for a machine without an external internet connection) and checksum verification (in the rare cases where the the downloaded tarball is updated and the checksum changes).
-
-As an example, one can download Eigen from https://gitlab.com/libeigen/eigen/-/archive/3.3.9/eigen-3.3.9.tar.bz2 , untar it, and then specify the installation location via:
-
-```
-cmake -DGGP_DOWNLOAD_EIGEN=OFF -DEIGEN_INCLUDE_DIR=${HOME}/eigen-3.3.9/ [...]
-```
-
-Update `EIGEN_INCLUDE_DIR` as appropriate for your download location.
 
 ## Building GGP with clang as CUDA compiler
 
