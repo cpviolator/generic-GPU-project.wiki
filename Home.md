@@ -6,7 +6,7 @@ The following pages give information on GGP's build system and dependencies
     2. [Internal Testing](https://github.com/cpviolator/generic-GPU-project/wiki/GGP-Quick-Start-Guide#internal-tests)
     3. [Kernel Autotuning](https://github.com/cpviolator/generic-GPU-project/wiki/GGP-Quick-Start-Guide#kernel-autotuning)
     4. [Debugging](https://github.com/cpviolator/generic-GPU-project/wiki/GGP-Quick-Start-Guide#debugging)
-    5. [Manually Running Basic Tests](https://github.com/cpviolator/generic-GPU-project/wiki/Running-some-internal-tests-(blas,-dslash,-invert))
+    5. [Manually Running Basic Tests](https://github.com/cpviolator/generic-GPU-project/wiki/Running-some-internal-tests-(BLAS))
     
 * [[GGP Build With CMake]]
     1. [GGP and CMake](https://github.com/cpviolator/generic-GPU-project/wiki/GGP-Quick-Start-Guide#debugging)
