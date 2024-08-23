@@ -18,16 +18,3 @@ The following pages give information on GGP's build system and dependencies
 
 * [[GGP Environment Variables]]
 
-## Using GGP In Your applications
-* [[GGP Interface]]
-* [[GGP Parameter Structures]]
-* [[GGP Data Structures And Types]]
-* [[Best Practices]]
-
-## GGP Development
-### Contributing to GGP
-* [[Updating the GGP Interface]]
-* [[Adding new GGP features]]
-* [[Writing GGP Kernels]]
-* [[Coding Conventions and Style]]
-
